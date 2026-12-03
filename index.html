@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6E4E2">
-<title>Amit &amp; Preeti — Wedding Invitation</title>
+<title>Preeti weds Amit — Wedding Invitation</title>
 <!-- External assets: Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,7 @@ background:radial-gradient(circle at 35% 30%,#a8334f,#6e1429 70%);box-shadow:0 0
 .names .n { display: block; }
 .names .n:first-child { transform: translateX(-25px); }
 .names .n:last-child { transform: translateX(25px); color: var(--rose); }
-.names .amp { font-size: 0.45em; color: var(--gold); margin: 6px 0; }
+.names .amp { font-size: 0.48em; line-height: 1.1; color: var(--gold); margin: 8px 0; }
 .hmeta {
   display: flex;
   flex-direction: column;
@@ -180,7 +180,7 @@ body:not(.ready) .hero .rv{opacity:0}
 .vt{font-size:1.2rem}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
 
-/* countdown & royal monogram keepsake (replaces couple image section) */
+/* countdown & royal monogram keepsake */
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px 0}
 .cd div{background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;padding:12px 2px}
 .cd b{display:block;font:600 clamp(1.4rem,7.5vw,2rem)/1.1 var(--serif);font-variant-numeric:tabular-nums}
@@ -218,7 +218,7 @@ fieldset{border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
 .end{background:linear-gradient(180deg,#fff8f4,#f6e0de);padding-bottom:calc(60px + var(--sab))}
 .end .names{font-size:clamp(2.4rem,13vw,3.6rem);align-items:center}
 .end .names .n:first-child,.end .names .n:last-child{align-self:center;margin:0;transform:none}
-.end .names .amp{margin:0}
+.end .names .amp{margin:4px 0}
 .credit{margin-top:40px;font:700 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
 .demo{font:600 .8rem var(--sans);opacity:.7;margin-top:14px}
 
@@ -287,7 +287,7 @@ fieldset{border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
 </div></section>
 
 <section id="venue" style="background:linear-gradient(#fff8f4,#f9e8e6)"><div class="wrap">
-  <h2 class="rv">Venue</h2>
+  <h2 class="rv">Wedding Venue</h2>
   <p class="vt rv" id="vn" style="margin-top:12px;font-weight:600"></p>
   <p class="vt rv" id="va"></p>
   <div class="map rv"><svg viewBox="0 0 400 240" role="img" aria-label="Decorative map illustration"><rect width="400" height="240" fill="#f3e7e3"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 70 C120 90 200 30 410 60" stroke-width="14"/><path d="M60 -10 C90 90 140 160 120 250" stroke-width="12"/><path d="M-10 190 C100 170 260 220 410 170" stroke-width="10"/><path d="M290 -10 C270 80 330 150 310 250" stroke-width="9"/></g><g fill="none" stroke="#e5c9c6" stroke-width="2"><path d="M-10 70 C120 90 200 30 410 60"/><path d="M60 -10 C90 90 140 160 120 250"/></g><rect x="150" y="100" width="70" height="40" rx="6" fill="#e8cfcb"/><path d="M215 78a22 22 0 1 1 .1 0L215 128z" transform="translate(-15 -8)" fill="#c0283e"/><circle cx="200" cy="70" r="8" fill="#fff"/></svg></div>
@@ -348,8 +348,8 @@ const WEDDING_CONFIG = {
   mode: "live",
   bride: "Preeti",
   groom: "Amit",
-  nameOrder: "groom-first",
-  initials: "A & P",
+  nameOrder: "bride-first",
+  initials: "P & A",
   blessingLine: "WITH THE BLESSINGS OF OUR FAMILIES",
   heroSubtitle: "WEDDING INVITATION",
   weddingDate: "2027-01-23",
@@ -365,14 +365,14 @@ const WEDDING_CONFIG = {
   groomParents: "S/o Mr. Kishan Lal Yadav & Mrs. Badami Devi",
   invitationMessage: "",
   footerMessage: "With hearts full of joy, we cordially invite you to grace our wedding celebrations and bless us as we begin our new chapter together.",
-  familiesLine: "Yadav & Sharma Families",
+  familiesLine: "Sharma & Yadav Families",
   rsvpWhatsApp: "917357630289",
   rsvpEndpoint: "",
   askGuestCount: true,
   eventsDefaultToMainVenue: true,
   events: [
-    { name: "Mehendi", date: "2027-01-22", time: "" },
-    { name: "Sangeet", date: "2027-01-22", time: "" },
+    { name: "Mehendi", date: "2027-01-22", time: "", venue: "At Bride's Residence" },
+    { name: "Sangeet", date: "2027-01-22", time: "", venue: "At Bride's Residence" },
     { name: "Haldi", date: "2027-01-23", time: "" },
     { name: "Wedding Ceremony", date: "2027-01-23", time: "19:00", durationMin: 180 }
   ],
@@ -404,7 +404,7 @@ if(!demo&&missing.length){const n=$("#notice");n.hidden=false;n.textContent="Inv
 
 /* ---- names / hero ---- */
 const pair=C.nameOrder==="bride-first"?[C.bride,C.groom]:[C.groom,C.bride];
-function names(node){node.textContent="";if(pair[0]){node.append(el("span","n",pair[0]))}if(pair[0]&&pair[1])node.append(el("span","amp","&"));if(pair[1])node.append(el("span","n",pair[1]))}
+function names(node){node.textContent="";if(pair[0]){node.append(el("span","n",pair[0]))}if(pair[0]&&pair[1])node.append(el("span","amp","weds"));if(pair[1])node.append(el("span","n",pair[1]))}
 names($("#names"));names($("#names2"));
 set("bless",C.blessingLine);set("sub",C.heroSubtitle);
 const dateStr=target!=null?fmt(target,{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
@@ -439,9 +439,9 @@ if(C.invitationMessage)$("#msg").textContent=C.invitationMessage;
 const pe=$("#people");
 function mini(l,m,sub,script){const d=el("div","mini");d.append(el("span","lbl",l));if(m)d.append(el("div",script?"pname":"mv",m));if(sub)d.append(el("p",null,sub));return d}
 const gm=C.groom&&mini("Groom",C.groom,[C.groomParents,C.groomBio].filter(Boolean).join(" \u00B7 "),1),bm=C.bride&&mini("Bride",C.bride,[C.brideParents,C.brideBio].filter(Boolean).join(" \u00B7 "),1);
-(C.nameOrder==="bride-first"?[bm,gm]:[gm,bm]).filter(Boolean).forEach((n,i)=>{if(i)pe.append(el("p","and","and"));pe.append(n)});
+(C.nameOrder==="bride-first"?[bm,gm]:[gm,bm]).filter(Boolean).forEach((n,i)=>{if(i)pe.append(el("p","and","weds"));pe.append(n)});
 if(target!=null)$("#dtv").append(mini("Date & Time",fmt(target,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" at "+fmt(target,{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase()));
-if(C.venueName)$("#dtv").append(mini("Venue",C.venueName,C.venueAddress));
+if(C.venueName)$("#dtv").append(mini("Wedding Venue",C.venueName,C.venueAddress));
 
 /* ---- events (supports both timed and date-only events) ---- */
 const evs=(C.events&&C.events.length?C.events:[]).map(e=>Object.assign({},e));
@@ -477,7 +477,7 @@ function ics(){
     }else{
       L.push("DTSTART;VALUE=DATE:"+e.date.replace(/-/g,""),"DTEND;VALUE=DATE:"+nextDayStr(e.date));
     }
-    L.push("SUMMARY:"+esc((e.name||"Wedding")+" - "+pair.filter(Boolean).join(" & ")));
+    L.push("SUMMARY:"+esc((e.name||"Wedding")+" - "+pair.filter(Boolean).join(" weds ")));
     if(v)L.push("LOCATION:"+esc(v));
     if(e.dress)L.push("DESCRIPTION:"+esc("Dress code: "+e.dress));
     L.push("END:VEVENT");
@@ -485,7 +485,7 @@ function ics(){
   if(!n)return alert("No event has a complete date yet.");
   L.push("END:VCALENDAR");
   const b=new Blob([L.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");
-  a.href=URL.createObjectURL(b);a.download="amit-preeti-wedding.ics";document.body.append(a);a.click();a.remove();
+  a.href=URL.createObjectURL(b);a.download="preeti-weds-amit.ics";document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4e3);
 }
 $("#ics").onclick=ics;
@@ -508,7 +508,7 @@ else{[["d","Days"],["h","Hours"],["m","Minutes"],["s","Seconds"]].forEach(a=>box
 
 /* ---- RSVP ---- */
 const rb=$("#rsvpbox"),ep=safeUrl(C.rsvpEndpoint),wa=/^\d{8,15}$/.test(C.rsvpWhatsApp||"")?C.rsvpWhatsApp:"";
-const who=pair.filter(Boolean).join(" & ");
+const who=pair.filter(Boolean).join(" weds ");
 if(ep){
   const f=document.createElement("form");f.noValidate=true;
   f.innerHTML='<div><label for="gn">Your name</label><input type="text" id="gn" name="name" autocomplete="name" required><div class="err" id="e1" role="alert"></div></div><fieldset><legend>Will you attend?</legend><label class="opt"><input type="radio" name="attend" value="Yes"><span>Joyfully accept</span></label><label class="opt"><input type="radio" name="attend" value="No"><span>Regretfully decline</span></label></fieldset><div class="err" id="e2" role="alert"></div>'+(C.askGuestCount?'<div><label for="gc">Number of guests</label><input type="number" id="gc" name="guests" min="1" max="20" value="1" inputmode="numeric"></div>':'')+'<div><label for="gm">Message (optional)</label><textarea id="gm" name="message" rows="3" maxlength="500"></textarea></div><button class="btn" type="submit">Send RSVP</button><p id="fb" role="status" aria-live="polite"></p>';
